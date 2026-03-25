@@ -44,9 +44,21 @@ def multiply():
     return jsonify({'result': result})
 
 # TODO: Implement the 'subtraction operation'
-# @app.route('/api/subtract', methods=['POST'])
-# def subtract():
-#     # Write code here
+@app.route('/api/subtract', methods=['POST'])
+def subtract():
+    # Write code here
+    data_req = request.get_json()
+    
+    if (not data_req or 'number_1' not in data_req or
+            'number_2' not in data_req):
+        return jsonify({'error': 'Invalid input'}), 400
+
+    # Perform subtraction
+    n1 = float(data_req['number_1'])
+    n2 = float(data_req['number_2'])
+    res = n1 - n2
+    # Return the result
+    return jsonify({'result': res})
 
 # TODO: Implement the 'division operation'
 # @app.route('/api/divide', methods=['POST'])

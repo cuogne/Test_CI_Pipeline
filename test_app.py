@@ -54,8 +54,21 @@ class TestApp(unittest.TestCase):
         # TODO: Assert equals if API response 'result' is 20 (4 * 5)
         self.assertEqual(response.json, {"result": 20})
 
-    # def test_subtract_endpoint(self):
-    #     # Write test code here
+    def test_subtract_endpoint(self):
+        payload = json.dumps({
+            "number_1": 5,
+            "number_2": 2
+        })
+    
+        # TODO: Get Response from API endpoint '/api/subtract'
+        response = self.client.post('/api/subtract', data=payload,
+                                    content_type='application/json')
+    
+        # TODO: Assert equals if API response is OK (200)
+        self.assertEqual(response.status_code, 200)
+    
+        # TODO: Assert equals if API response 'result' is 10 
+        self.assertEqual(response.json, {"result": 10})
 
     # def test_divide_endpoint(self):
     #     # Write test code here
